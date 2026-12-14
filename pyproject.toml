@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "katcha-python"
+version = "0.1.2"
+description = "Display the Katcha widget and verify challenge responses in Python."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "Katcha" }]
+dependencies = ["requests>=2"]
+keywords = ["captcha", "katcha"]
+
+[project.urls]
+Documentation = "https://docs.katcha.eu/"
+Source = "https://github.com/KatchaLabs/katcha-python"
+
+[tool.setuptools]
+packages = ["katcha_python"]

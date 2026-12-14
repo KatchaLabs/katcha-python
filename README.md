@@ -1,31 +1,26 @@
 <h1>
   <img src="https://docs.katcha.eu/brand/favicon.svg" width="80" />
   Katcha
-  
-  <!-- Badges -->
 </h1>
 
-Validate and display captcha from Katcha easily in Python. 
+Display the Katcha widget and verify challenge responses in Python.
 
 ## Installation
 Install using pip:
 
 ```bash
+python -m pip install katcha-python
+```
+
+To install from a source checkout, run this from the repository root:
+
+```bash
 python -m pip install .
 ```
 
-Install manually:
-
-```bash
-
-
-cd katcha-python
-
-sudo python setup.py install
-```
-
 ## Usage
-Before doing anything, please read the [documentation](https://docs.katcha.eu/).
+Set `KATCHA_VERIFY_URL` in your server environment to the HTTPS verification
+URL supplied by your Katcha operator. See the [verification guide](https://docs.katcha.eu/api/verify).
 
 ```python
 >>> from katcha_python import Katcha
