@@ -1,5 +1,6 @@
 import json
 import os
+from html import escape
 from urllib.parse import urlsplit
 import requests
 
@@ -18,7 +19,7 @@ class Captcha:
     # Send HTTP request to verification API url and return the status
     def verify(self, response):
         # Validate argument
-        if not response:
+        if not response or (isinstance(response, str) and not response.strip()):
             raise ValueError("challenge_id cannot be empty.")
 
         # Validate argument type
@@ -50,51 +51,36 @@ class Captcha:
         return isinstance(parsed, dict) and parsed.get("success") is True
 
 
-    # Captcha with color
+    def _widget(self, **options):
+        attributes = {"site-key": self.site_key, **options}
+        rendered = " ".join(
+            f'data-{name}="{escape(str(value), quote=True)}"'
+            for name, value in attributes.items()
+            if value is not None
+        )
+        return f'<div class="katcha" {rendered}></div>'
+
     def displayWithColor(self, color=None):
-        if color == None:
+        if color is None:
             raise ValueError("Captcha should have color")
-        return f"<div class=\"katcha\" data-site-key=\"{self.site_key}\" data-color=\"{color}\"></div>"
+        return self._widget(color=color)
 
-
-
-    # Captcha with language
     def displayWithLang(self, lang="fa"):
-        return f"<div class=\"katcha\" data-site-key=\"{self.site_key}\" data-lang=\"{lang}\"></div>"
+        return self._widget(lang=lang)
 
-
-
-    # Captcha with theme
     def displayWithTheme(self, theme="light"):
-        return f"<div class=\"katcha\" data-site-key=\"{self.site_key}\" data-theme=\"{theme}\"></div>"
+        return self._widget(theme=theme)
 
-
-
-    # Captcha with callback
     def displayWithCallBack(self, callback=None):
-        if callback == None:
-            raise ValueError("Captcha should have callback")        
-        return f"<div class=\"katcha\" data-site-key=\"{self.site_key}\" data-callback=\"{callback}\"></div>"
+        if callback is None:
+            raise ValueError("Captcha should have callback")
+        return self._widget(callback=callback)
 
-
-
-    # Captcha with size
     def displayWithSize(self, size="normal"):
-        return f"<div class=\"katcha\" data-site-key=\"{self.site_key}\" data-size=\"{size}\"></div>"
-    
+        return self._widget(size=size)
 
-    # Captcha with all configs
     def displayCaptcha(self, size="normal", callback=None, theme="light", color=None, lang="fa"):
-        if callback != None and color == None:
-            return f"<div class=\"katcha\" data-site-key=\"{self.site_key}\" data-size=\"{size}\" data-callback=\"{callback}\" data-theme=\"{theme}\" data-lang=\"{lang}\"></div>"
-        elif callback == None and color != None:
-            return f"<div class=\"katcha\" data-site-key=\"{self.site_key}\" data-size=\"{size}\" data-color=\"{color}\" data-theme=\"{theme}\" data-lang=\"{lang}\"></div>"
-        elif callback != None and color != None:
-            return f"<div class=\"katcha\" data-site-key=\"{self.site_key}\" data-size=\"{size}\" data-callback=\"{callback}\" data-color=\"{color}\" data-theme=\"{theme}\" data-lang=\"{lang}\"></div>"
-        else:
-            return f"<div class=\"katcha\" data-site-key=\"{self.site_key}\" data-size=\"{size}\" data-theme=\"{theme}\" data-lang=\"{lang}\"></div>"
-
-
+        return self._widget(size=size, callback=callback, color=color, theme=theme, lang=lang)
 
     # Print API script tag
     def display_tag(self):
